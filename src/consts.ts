@@ -29,9 +29,9 @@ export const TRAILER_OFICIAL = TRAILERS_YOUTUBE['trailer-oficial'];
 export const SEO = {
 	siteName: 'Spider-Man: Brand New Day',
 	movieTitle: 'Spider-Man: Brand New Day',
-	title: 'Spider-Man: Brand New Day — Exclusivamente en cines el 29 de julio',
+	title: 'Spider-Man: Brand New Day | Reparto, tráiler y dónde verla',
 	description:
-		'Spider-Man: Brand New Day llega exclusivamente a cines el 29 de julio. Una nueva etapa para Peter Parker. Descubre el tráiler, la sinopsis y reserva tus entradas.',
+		'Spider-Man: Brand New Day se estrenó en España el 29 de julio de 2026. Descubre el reparto, la duración, el tráiler y dónde ver la película.',
 	author: 'Sony Pictures',
 	keywords:
 		'Spider-Man, Brand New Day, Tom Holland, Zendaya, Marvel, cine, estreno, tráiler, entradas, Destin Daniel Cretton',
