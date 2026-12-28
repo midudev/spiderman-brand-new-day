@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import Seo from "@/components/Seo.astro"
 
 import "../styles/global.css"
@@ -22,17 +23,12 @@ const { title, description, image, imageAlt, type, noindex } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#000004" />
     <meta name="color-scheme" content="dark" />
 
-    <link
-      rel="preload"
-      href="/fonts/anton-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
+    <Font cssVariable="--font-anton" preload />
+    <Font cssVariable="--font-inter" />
 
     <Seo
       title={title}

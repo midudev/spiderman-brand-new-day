@@ -19,14 +19,14 @@ const trailers = JSON.stringify(
 );
 ---
 
-<!-- El tercer término del `max-w` es el que respeta la altura. El marco es
+{/* El tercer término del `max-w` es el que respeta la altura. El marco es
      `aspect-video`, así que su alto lo decide el ancho; sin este tope, en una
      pantalla baja el vídeo salía más alto que el `max-height: calc(100% - 6px -
      2em)` que el navegador le pone al dialog y el `overflow: hidden` se comía la
      parte de abajo (medido: 104 px de 456, un 23%, en un móvil de 844×390 en
      horizontal). Se acota el ancho en vez del alto porque es el ancho el que
      manda en la proporción: así el vídeo encoge entero y sigue siendo 16:9.
-     `dvh` y no `vh` para que cuente la barra del navegador cuando está fuera. -->
+     `dvh` y no `vh` para que cuente la barra del navegador cuando está fuera. */}
 <dialog
 	data-trailer-modal
 	data-trailers={trailers}
@@ -34,11 +34,11 @@ const trailers = JSON.stringify(
 	class="trailer-modal m-auto w-full max-w-[min(96vw,56rem,calc((100dvh-6px-2rem)*16/9))] border-0 bg-transparent p-0"
 	aria-labelledby="trailer-modal-title"
 >
-	<!-- La X va en la esquina de la pantalla, alineada con la UI fija (p-4 md:p-6).
+	{/* La X va en la esquina de la pantalla, alineada con la UI fija (p-4 md:p-6).
 	     `fixed` escapa el `overflow: hidden` del dialog porque `.trailer-modal` no
 	     tiene transform/filter (el backdrop-filter vive en `::backdrop`) — con
 	     `absolute -top-11` el overflow la recortaba entera: invisible e
-	     inclickeable, y `showModal()` le daba el foco inicial. -->
+	     inclickeable, y `showModal()` le daba el foco inicial. */}
 	<div class="relative w-full">
 		<h2 id="trailer-modal-title" class="sr-only">Tráiler oficial</h2>
 
@@ -156,6 +156,21 @@ const trailers = JSON.stringify(
 				event.preventDefault();
 				open(trigger.getAttribute('data-trailer-open') || defaultKey);
 			});
+
+			/* Abre la conexión con YouTube al apuntar a un tráiler: el iframe
+			   arranca antes sin contactar con ellos si nadie lo pide. */
+			const warmUp = (event: Event) => {
+				if (!(event.target as Element | null)?.closest('[data-trailer-open]'))
+					return;
+				document.removeEventListener('pointerover', warmUp);
+				document.removeEventListener('focusin', warmUp);
+				const link = document.createElement('link');
+				link.rel = 'preconnect';
+				link.href = 'https://www.youtube-nocookie.com';
+				document.head.append(link);
+			};
+			document.addEventListener('pointerover', warmUp, { passive: true });
+			document.addEventListener('focusin', warmUp);
 
 			closeBtn?.addEventListener('click', close);
 

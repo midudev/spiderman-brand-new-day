@@ -46,21 +46,21 @@ const PHRASES = [
 ]
 ---
 
-<!-- 640vh y no 520: el hero ha ganado una fase (el encogido de la fecha) y con
+{/* 640vh y no 520: el hero ha ganado una fase (el encogido de la fecha) y con
      el alto anterior el reposo de la fecha se lo habría comido a las frases.
-     Con este alto el scroll por unidad de timeline queda como estaba. -->
+     Con este alto el scroll por unidad de timeline queda como estaba. */}
 <section data-hero id="trailer" class="relative h-[640vh]">
-  <!-- Único h1 del documento. El diseño confía el título al logo de la UI fija,
-       así que aquí va sólo para lectores de pantalla y buscadores. -->
-  <h1 class="sr-only">{SEO.title}</h1>
+  {/* Único h1 del documento. El diseño confía el título al logo de la UI fija,
+       así que aquí va sólo para lectores de pantalla y buscadores. */}
+  <h1 class="sr-only">{SEO.movieTitle}</h1>
 
-  <!-- Marcadores sin pintura: menú / CTA tráiler saben en qué punto del scroll estamos. -->
+  {/* Marcadores sin pintura: menú / CTA tráiler saben en qué punto del scroll estamos. */}
   <div data-hero-intro class="pointer-events-none absolute inset-x-0 top-0 h-screen" aria-hidden="true"></div>
-  <!-- El menú salta al borde superior de este marcador, así que tiene que caer
+  {/* El menú salta al borde superior de este marcador, así que tiene que caer
        dentro del reposo de la fecha: es la sección que existe para enseñarla.
        El reposo va del 37,3% al 48,9% del alto de la sección; 43% lo centra.
        Es independiente del viewport porque alto y rango escalan los dos con vh.
-       Se recalcula si cambian `DATE_IN`, `DATE_HOLD` o el alto de la sección. -->
+       Se recalcula si cambian `DATE_IN`, `DATE_HOLD` o el alto de la sección. */}
   <div id="estreno" class="pointer-events-none absolute inset-x-0 top-[43%] h-[40%]" aria-hidden="true"></div>
 
   <div data-hero-stage class="sticky top-0 h-screen w-full overflow-hidden">
@@ -121,9 +121,9 @@ const PHRASES = [
         >
           <rect x="-2000" y="-2000" width="5000" height="5000" fill="#fff"
           ></rect>
-          <!-- El negro abre el hueco por el que se ve el vídeo. `fill` y
+          {/* El negro abre el hueco por el que se ve el vídeo. `fill` y
                `fill-opacity` van en el grupo: los <text> los heredan, así que el
-               relevo se anima en un solo sitio. -->
+               relevo se anima en un solo sitio. */}
           <g
             data-date-hole
             class="font-display"
@@ -149,9 +149,9 @@ const PHRASES = [
         fill="#000004"
         mask="url(#hero-date-hole)"></rect>
 
-      <!-- La misma fecha, ya opaca. Releva al hueco de la máscara al final del
+      {/* La misma fecha, ya opaca. Releva al hueco de la máscara al final del
            encogido: el hueco es una ventana al vídeo y no puede pintarse de un
-           color, así que la fecha «normal» tiene que ser un texto aparte encima. -->
+           color, así que la fecha «normal» tiene que ser un texto aparte encima. */}
       <g
         data-date-fill
         class="font-display text-neutral-white"
@@ -167,12 +167,12 @@ const PHRASES = [
       </g>
     </svg>
 
-    <!-- Por encima del velo de la fecha y por debajo de las frases: cuando
+    {/* Por encima del velo de la fecha y por debajo de las frases: cuando
          entra, la fecha ya se ha ido y el velo es negro a pantalla completa.
          El plano viene rodado sobre negro, así que no hace falta recortarlo ni
          fundirlo con nada: apoya sobre el velo sin costura. `preload="none"`
          porque el scrub lo arranca desde el script, y con movimiento reducido
-         no llega a pedirse. -->
+         no llega a pedirse. */}
     <video
       data-hero-swing
       class="absolute inset-0 h-full w-full object-cover opacity-0"
@@ -374,12 +374,29 @@ const PHRASES = [
     video.load()
   }
 
-  if ($heroVideo && !reducedMotion) {
+  let heroVideoCovered = false
+
+  const playHeroVideo = () => {
+    $heroVideo?.play().catch((error) => {
+      // El `pause()` del velo corta un `play()` pendiente: no es un fallo.
+      if (error instanceof DOMException && error.name === "AbortError") return
+      console.error("Error al reproducir el video del héroe:", error)
+      $heroVideo.parentElement?.classList.add("video-fallback")
+    })
+  }
+
+  /** Con el velo cerrado el vídeo no se ve en lo que queda de página: se pausa
+      para no seguir decodificando (y descargando) 1080p detrás de un negro. */
+  const setHeroVideoCovered = (covered: boolean) => {
+    if (covered === heroVideoCovered) return
+    heroVideoCovered = covered
+    if (covered) $heroVideo?.pause()
+    else playHeroVideo()
+  }
+
+  if (!reducedMotion) {
     onLoadingReady(() => {
-      $heroVideo.play().catch((error) => {
-        console.error("Error al reproducir el video del héroe:", error)
-        $heroVideo.parentElement?.classList.add("video-fallback")
-      })
+      if (!heroVideoCovered) playHeroVideo()
     })
   }
 
@@ -394,6 +411,7 @@ const PHRASES = [
   ) {
     const tl = gsap.timeline({
       defaults: { ease: "none" },
+      onUpdate: () => setHeroVideoCovered(tl.time() >= DATE_SETTLED),
       scrollTrigger: {
         trigger: $section,
         start: "top top",
@@ -513,7 +531,8 @@ const PHRASES = [
     if ($swing) {
       const swing = { progress: 0 }
 
-      loadSeekable($swing)
+      // Sale varias pantallas más abajo: que no compita con la carga inicial.
+      onLoadingReady(() => loadSeekable($swing))
 
       tl.fromTo(
         $swing,

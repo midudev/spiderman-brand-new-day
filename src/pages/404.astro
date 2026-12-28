@@ -13,12 +13,12 @@ import { PILL } from '@/consts'
 	<main
 		class="suit relative grid min-h-screen place-items-center overflow-hidden bg-blue-dark px-6 py-16"
 	>
-		<!-- El recorte ya trae su propio hilo de tela saliendo por arriba, así que
+		{/* El recorte ya trae su propio hilo de tela saliendo por arriba, así que
 		     cuelga y se balancea desde ese punto. Va anclado al centro (`50%` +
 		     media columna) y no al borde derecho: si se pegara al borde, en un
 		     monitor ancho se alejaría del texto, que sí está centrado. Solo a
 		     partir de 1024px: por debajo se le echa encima al logo, y en móvil
-		     taparía la página entera. -->
+		     taparía la página entera. */}
 		<div
 			class="spidey pointer-events-none absolute top-[-4%] left-[calc(50%+16rem)] hidden w-[min(calc(50vw-14rem),520px)] lg:block"
 			aria-hidden="true"
@@ -41,7 +41,7 @@ import { PILL } from '@/consts'
 			<a href="/" class="rise w-[min(60vw,280px)]" aria-label="Inicio">
 				<ResponsiveImage
 					base="logo"
-					widths={[600, 1200]}
+					widths={[300, 460, 600, 1200]}
 					sizes="(min-width: 768px) 280px, 60vw"
 					width={1200}
 					height={638}
@@ -52,7 +52,7 @@ import { PILL } from '@/consts'
 				/>
 			</a>
 
-			<!-- El número es el adorno; el encabezado real es la frase de abajo. -->
+			{/* El número es el adorno; el encabezado real es la frase de abajo. */}
 			<p
 				class="rise mt-14 font-display text-[clamp(5rem,22vw,11rem)] leading-none uppercase text-neutral-white"
 				aria-hidden="true"

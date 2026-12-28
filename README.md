@@ -103,12 +103,13 @@
 
 ```text
 /
-├── public/            # Fuentes, imágenes (avif/webp), vídeos y favicon
+├── public/            # Imágenes (avif/webp), vídeos, favicon y cabeceras de caché (`_headers`)
 ├── src/
-│   ├── assets/icons/  # Iconos SVG
+│   ├── assets/        # Fuentes, iconos SVG y fotos del reparto
 │   ├── components/    # Hero, Sinopsis, Videos, Galería, Seo…
 │   │   └── fixed/     # UI fija: menú, logo, redes, entradas y tráiler
 │   ├── data/          # Contenido editorial
+│   ├── integrations/  # Integraciones de Astro para el build
 │   ├── layouts/       # Layout base
 │   ├── lib/           # Helpers (DOM, GSAP, tilt, loading)
 │   ├── pages/         # Rutas

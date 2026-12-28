@@ -44,7 +44,9 @@
 - **Imports con alias**: usa `@/` en lugar de rutas relativas largas (`import { PILL } from '@/consts'`).
 - **TypeScript en modo estricto**: el proyecto extiende `astro/tsconfigs/strict`; evita `any`.
 - **Estilos**: Tailwind 4 con los tokens definidos en [`src/styles/global.css`](src/styles/global.css) (`@theme`). Reutiliza los tokens en vez de valores sueltos.
-- **Imágenes y vídeos**: formatos `avif`/`webp` con varias resoluciones, servidos por `ResponsiveImage`. Indica siempre `width`, `height` y un `alt` descriptivo.
+- **Imágenes y vídeos**: formatos `avif`/`webp` con varias resoluciones, servidos por `ResponsiveImage`. Indica siempre `width`, `height` y un `alt` descriptivo. Las fotos del reparto van en `src/assets/images/reparto/` como un único `.jpg` por persona: el build genera el `avif` y el `webp`.
+- **Caché**: lo que hay en `public/images/` y `public/videos/` se cachea una semana ([`public/_headers`](public/_headers)). Si cambias un archivo, cámbiale también el nombre.
+- **Comentarios en plantillas**: usa `{/* … */}` y no `<!-- … -->`, que se envía al navegador.
 - **Animaciones**: los helpers de GSAP viven en [`src/lib/gsap.ts`](src/lib/gsap.ts). Anima solo `transform`, `opacity`, `clip-path` o `filter`.
 - **Accesibilidad**: respeta `prefers-reduced-motion` (hay ejemplos en varios componentes), mantén el HTML semántico y las etiquetas `aria-label` de los controles.
 
