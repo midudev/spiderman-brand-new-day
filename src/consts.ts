@@ -9,19 +9,28 @@ export const TICKETS_URL = 'https://sonypictures.es/pelicula/spiderman-brand-new
  * Tráilers en YouTube (embed nocookie), uno por vídeo de la sección #videos.
  * Las claves coinciden con los `id` de `VIDEOS` en `data/content.ts`.
  *
- * El mapa es heterogéneo a propósito: sólo `trailer-oficial` lleva
- * `uploadDate`, porque es el único dato que consume el `VideoObject` del
- * JSON-LD. No se añade al resto de entradas al no tener uso.
+ * `uploadDate` (con zona horaria, que Google la exige) y `duration` salen de la
+ * ficha de cada vídeo en YouTube y alimentan los `VideoObject` del JSON-LD.
  */
 export const TRAILERS_YOUTUBE = {
-	'nuevo-trailer': { id: 'o8EccyRIwQQ', start: 0 },
+	'nuevo-trailer': {
+		id: 'o8EccyRIwQQ',
+		start: 0,
+		uploadDate: '2026-06-17T12:03:20-07:00',
+		duration: 'PT2M34S'
+	},
 	'trailer-oficial': {
 		id: 'owfWVJoxXR4',
 		start: 25,
-		/** Fecha de publicación en YouTube. La usa el `VideoObject` del JSON-LD. */
-		uploadDate: '2026-03-18'
+		uploadDate: '2026-03-18T04:08:33-07:00',
+		duration: 'PT2M33S'
 	},
-	'trailer-final': { id: '02c9Lp5EN6c', start: 0 }
+	'trailer-final': {
+		id: '02c9Lp5EN6c',
+		start: 0,
+		uploadDate: '2026-07-22T00:10:31-07:00',
+		duration: 'PT2M30S'
+	}
 } as const;
 
 export const TRAILER_OFICIAL = TRAILERS_YOUTUBE['trailer-oficial'];
@@ -35,11 +44,23 @@ export const SEO = {
 	author: 'Sony Pictures',
 	keywords:
 		'Spider-Man, Brand New Day, Tom Holland, Zendaya, Marvel, cine, estreno, tráiler, entradas, Destin Daniel Cretton',
-	image: '/images/poster-870.webp',
-	imageAlt: 'Cartel oficial de Spider-Man: Brand New Day',
-	imageWidth: 870,
-	imageHeight: 1088,
+	/** Apaisada y en JPEG: es lo que admiten todas las redes sin recortar. */
+	image: '/images/og-1200x630.jpg',
+	imageAlt:
+		'Spider-Man salta entre los rascacielos de Nueva York sobre un grupo de ninjas, junto al título Brand New Day',
+	imageWidth: 1200,
+	imageHeight: 630,
+	poster: '/images/poster-870.webp',
 	releaseDateISO: '2026-07-29',
+	/** Versión original. La extendida del 4 de diciembre dura 152 minutos. */
+	durationMinutes: 145,
+	writers: ['Chris McKenna', 'Erik Sommers'],
+	composer: 'Michael Giacchino',
+	productionCompanies: ['Columbia Pictures', 'Marvel Studios', 'Pascal Pictures'],
+	sameAs: [
+		'https://www.imdb.com/title/tt22084616/',
+		'https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day'
+	],
 	director: 'Destin Daniel Cretton',
 	actors: CAST.map((actor) => actor.name)
 } as const;

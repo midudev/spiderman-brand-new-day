@@ -40,13 +40,18 @@ export const GALLERY_IMAGES = [
 export const SINOPSIS = `Tras el gran éxito global de Spider-Man: No Way Home, Spider-Man: Brand New Day marca una etapa completamente nueva para Peter Parker y Spider-Man. Han pasado cuatro años desde los acontecimientos de No Way Home, y Peter Parker ahora es un adulto que vive completamente solo, ha desaparecido voluntariamente de las vidas y recuerdos de quienes ama. Combatiendo el crimen en una Nueva York que ya no conoce su nombre, se ha dedicado por completo a proteger su ciudad—un Spider-Man a tiempo completo—, pero a medida que aumentan las exigencias sobre él, la presión desencadena una sorprendente evolución física que amenaza su existencia, al mismo tiempo que un extraño nuevo patrón de crímenes da lugar a una de las amenazas más poderosas a las que se ha enfrentado.`;
 
 export const FICHA = [
-	{ titulo: 'Directed by', valor: 'Destin Daniel Cretton' },
-	{ titulo: 'Written by', valor: 'Destin Daniel Cretton' }
+	{ titulo: 'Dirección', valor: 'Destin Daniel Cretton' },
+	{ titulo: 'Guion', valor: 'Chris McKenna y Erik Sommers' },
+	{ titulo: 'Música', valor: 'Michael Giacchino' },
+	{ titulo: 'Duración', valor: '2 h 25 min' },
+	{ titulo: 'Estreno en España', valor: '29 de julio de 2026' },
+	{ titulo: 'Versión extendida', valor: '4 de diciembre de 2026' }
 ] as const;
 
 /**
  * Reparto y equipo técnico. Los datos son estáticos y las fotos están servidas
- * desde `src/assets/images/reparto/` (`slug`.jpg + `slug`.webp), sin llamadas a la API.
+ * desde `src/assets/images/reparto/` (`slug`.jpg; el build genera avif y webp), sin
+ * llamadas a la API.
  */
 export const CAST = [
 	{ name: 'Tom Holland', role: 'Peter Parker / Spider-Man', slug: 'tom-holland' },

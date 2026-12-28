@@ -1,5 +1,6 @@
 ---
-import { SITE_URL, SEO, TRAILER_OFICIAL } from '@/consts'
+import { SITE_URL, SEO, TRAILER_OFICIAL, TRAILERS_YOUTUBE } from '@/consts'
+import { SINOPSIS, VIDEOS } from '@/data/content'
 
 interface Props {
 	title?: string
@@ -23,9 +24,26 @@ const {
 
 const canonical = new URL(url, SITE_URL).href
 const imageUrl = new URL(image, SITE_URL).href
-const trailerWatchUrl = `https://www.youtube.com/watch?v=${TRAILER_OFICIAL.id}`
+const posterUrl = new URL(SEO.poster, SITE_URL).href
 const trailerEmbedUrl = `https://www.youtube-nocookie.com/embed/${TRAILER_OFICIAL.id}`
-const trailerThumbnailUrl = `https://i.ytimg.com/vi/${TRAILER_OFICIAL.id}/maxresdefault.jpg`
+
+const person = (name: string) => ({ '@type': 'Person', name })
+const organization = (name: string) => ({ '@type': 'Organization', name })
+
+const trailers = VIDEOS.map(({ id, title: name }) => {
+	const video = TRAILERS_YOUTUBE[id]
+	return {
+		'@type': 'VideoObject',
+		name: `${SEO.movieTitle} — ${name}`,
+		description: `${name} en español de ${SEO.movieTitle}.`,
+		thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
+		uploadDate: video.uploadDate,
+		duration: video.duration,
+		embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+		url: `https://www.youtube.com/watch?v=${video.id}`,
+		inLanguage: 'es'
+	}
+})
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -37,10 +55,7 @@ const jsonLd = {
 			name: SEO.siteName,
 			description: SEO.description,
 			inLanguage: 'es-ES',
-			publisher: {
-				'@type': 'Organization',
-				name: SEO.author
-			}
+			publisher: organization(SEO.author)
 		},
 		{
 			'@type': 'WebPage',
@@ -49,6 +64,7 @@ const jsonLd = {
 			name: title,
 			description,
 			isPartOf: { '@id': `${SITE_URL}/#website` },
+			about: { '@id': `${SITE_URL}/#movie` },
 			primaryImageOfPage: {
 				'@type': 'ImageObject',
 				url: imageUrl,
@@ -62,37 +78,24 @@ const jsonLd = {
 			'@id': `${SITE_URL}/#movie`,
 			name: SEO.movieTitle,
 			alternateName: 'Spider-Man: Un Nuevo Día',
-			description: SEO.description,
-			image: imageUrl,
+			description: SINOPSIS,
+			image: posterUrl,
 			url: SITE_URL,
+			sameAs: SEO.sameAs,
 			datePublished: SEO.releaseDateISO,
+			duration: `PT${SEO.durationMinutes}M`,
 			inLanguage: 'es',
 			countryOfOrigin: {
 				'@type': 'Country',
 				name: 'United States'
 			},
-			director: {
-				'@type': 'Person',
-				name: SEO.director
-			},
-			actor: SEO.actors.map((name) => ({
-				'@type': 'Person',
-				name
-			})),
+			director: person(SEO.director),
+			author: SEO.writers.map(person),
+			musicBy: person(SEO.composer),
+			actor: SEO.actors.map(person),
 			genre: ['Action', 'Adventure', 'Science Fiction'],
-			productionCompany: {
-				'@type': 'Organization',
-				name: SEO.author
-			},
-			trailer: {
-				'@type': 'VideoObject',
-				name: `${SEO.movieTitle} — Tráiler Oficial`,
-				description: SEO.description,
-				thumbnailUrl: trailerThumbnailUrl,
-				uploadDate: TRAILER_OFICIAL.uploadDate,
-				embedUrl: trailerEmbedUrl,
-				url: trailerWatchUrl
-			}
+			productionCompany: SEO.productionCompanies.map(organization),
+			trailer: trailers
 		}
 	]
 }
@@ -103,7 +106,7 @@ const jsonLd = {
 <meta name="author" content={SEO.author} />
 <meta name="keywords" content={SEO.keywords} />
 <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
-<link rel="canonical" href={canonical} />
+{!noindex && <link rel="canonical" href={canonical} />}
 
 {/* Open Graph */}
 <meta property="og:type" content={type} />
@@ -114,7 +117,7 @@ const jsonLd = {
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:secure_url" content={imageUrl} />
-<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content={String(SEO.imageWidth)} />
 <meta property="og:image:height" content={String(SEO.imageHeight)} />
 <meta property="og:image:alt" content={imageAlt} />
@@ -124,6 +127,7 @@ const jsonLd = {
 <meta property="og:video:width" content="1280" />
 <meta property="og:video:height" content="720" />
 <meta property="video:release_date" content={SEO.releaseDateISO} />
+<meta property="video:duration" content={String(SEO.durationMinutes * 60)} />
 <meta property="video:director" content={SEO.director} />
 {SEO.actors.map((actor) => <meta property="video:actor" content={actor} />)}
 
@@ -140,4 +144,4 @@ const jsonLd = {
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
