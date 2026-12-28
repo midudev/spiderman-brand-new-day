@@ -8,7 +8,7 @@
 
 1. **Familiarízate con Astro**: si aún no lo has hecho, echa un vistazo a [la documentación oficial](https://docs.astro.build). La web es estática: componentes `.astro`, [Tailwind CSS 4](https://tailwindcss.com) y [GSAP](https://gsap.com) para las animaciones.
 
-2. **Configura tu entorno**: usamos `pnpm` como gestor de paquetes. Si no lo tienes, instálalo con `npm install -g pnpm`.
+2. **Configura tu entorno**: usamos `bun` como gestor de paquetes. Si no lo tienes, instálalo con `npm install -g bun`.
 
 ### Cómo contribuir 🛠
 
@@ -22,14 +22,14 @@
 
 - **Asegúrate de usar la versión de Node correcta**: `nvm use` (o `nvm use <version>`). Si no usas `nvm`, instala la versión que indica el archivo [`.nvmrc`](.nvmrc).
 
-- **Instala las dependencias**: entra en el directorio del proyecto y ejecuta `pnpm install`.
+- **Instala las dependencias**: entra en el directorio del proyecto y ejecuta `bun install`.
 
 #### 2. Trabaja en tus cambios
 
 - **Sincroniza tu fork**: desde `github.com/tu-usuario/spiderman-brand-new-day` con el botón `Sync fork`, o desde la terminal con `gh repo sync -b main` o `git switch main && git fetch upstream && git merge upstream/main`. Más información en la [documentación oficial de GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
 - **Crea una rama nueva**: `git switch -c nombre-de-tu-rama`. Prefijos habituales en el repo: `feat/`, `fix/`, `docs/`.
 - **Desarrolla tus cambios**: sigue las convenciones del proyecto (ver más abajo).
-- **Prueba tus cambios**: `pnpm dev` levanta el servidor de desarrollo en `localhost:4321`. Antes de abrir la PR, comprueba también que `pnpm build` termina sin errores, que `pnpm lint` no da errores y que `pnpm format` deja el código formateado (o `pnpm format:check` si solo quieres comprobarlo).
+- **Prueba tus cambios**: `bun run dev` levanta el servidor de desarrollo en `localhost:4321`. Antes de abrir la PR, comprueba también que `bun run build` termina sin errores, que `bun run lint` no da errores y que `bun run format` deja el código formateado (o `bun run format:check` si solo quieres comprobarlo).
 
 #### 3. Envía tus cambios
 

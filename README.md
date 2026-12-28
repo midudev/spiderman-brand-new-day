@@ -57,10 +57,10 @@
 
   > Si quieres que la versión se seleccione sola al entrar al directorio, la [documentación oficial](https://github.com/nvm-sh/nvm?tab=readme-ov-file#calling-nvm-use-automatically-in-a-directory-with-a-nvmrc-file) incluye los scripts para bash, zsh y fish.
 
-- PNPM (el gestor de paquetes del proyecto)
+- Bun (el gestor de paquetes del proyecto)
 
   ```sh
-  npm install -g pnpm
+  npm install -g bun
   ```
 
 ### Instalación
@@ -74,28 +74,28 @@
 2. Instala las dependencias
 
    ```sh
-   pnpm install
+   bun install
    ```
 
 3. Arranca el servidor de desarrollo en `localhost:4321`
 
    ```sh
-   pnpm dev
+   bun run dev
    ```
 
 ### Comandos
 
 | Comando | Acción |
 | :------ | :----- |
-| `pnpm install` | Instala las dependencias |
-| `pnpm dev` | Servidor de desarrollo en `localhost:4321` |
-| `pnpm build` | Build de producción en `./dist/` |
-| `pnpm preview` | Previsualiza el build localmente |
-| `pnpm lint` | Ejecuta ESLint sobre el proyecto |
-| `pnpm lint:fix` | Ejecuta ESLint y corrige lo que pueda automáticamente |
-| `pnpm format` | Formatea el código con Prettier |
-| `pnpm format:check` | Comprueba el formato sin escribir cambios |
-| `pnpm deploy` | ⚠️ **Solo mantenedores** — build y despliegue a producción en Cloudflare Workers |
+| `bun install` | Instala las dependencias |
+| `bun run dev` | Servidor de desarrollo en `localhost:4321` |
+| `bun run build` | Build de producción en `./dist/` |
+| `bun run preview` | Previsualiza el build localmente |
+| `bun run lint` | Ejecuta ESLint sobre el proyecto |
+| `bun run lint:fix` | Ejecuta ESLint y corrige lo que pueda automáticamente |
+| `bun run format` | Formatea el código con Prettier |
+| `bun run format:check` | Comprueba el formato sin escribir cambios |
+| `bun run deploy` | ⚠️ **Solo mantenedores** — build y despliegue a producción en Cloudflare Workers |
 
 <p align="right">(<a href="#readme-top">volver arriba</a>)</p>
 
