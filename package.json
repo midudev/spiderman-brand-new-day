@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "astro build && cf deploy ./dist",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -24,6 +24,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@tailwindcss/vite": "4.3.5",
+    "cf": "1.4.0",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "globals": "17.15.1",
@@ -32,8 +33,7 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.79.0",
-    "wrangler": "4.177.0"
+    "typescript-eslint": "8.79.0"
   },
-  "trustedDependencies": ["esbuild", "sharp", "workerd"]
+  "trustedDependencies": ["sharp", "workerd"]
 }

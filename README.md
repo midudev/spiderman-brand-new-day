@@ -156,7 +156,7 @@ Si quieres contribuir de una manera más sencilla, puedes iniciar este proyecto 
 - [![Typescript][typescript-badge]][typescript-url] - JavaScript with syntax for types.
 - [![Tailwind CSS][tailwind-badge]][tailwind-url] - A utility-first CSS framework for rapidly building custom designs.
 - [![GSAP][gsap-badge]][gsap-url] - Animaciones de scroll y texto (ScrollTrigger + SplitText).
-- [![Cloudflare][cloudflare-badge]][cloudflare-url] - Despliegue de la web con Wrangler.
+- [![Cloudflare][cloudflare-badge]][cloudflare-url] - Despliegue de la web con `cf`, la CLI de Cloudflare.
 
 <p align="right">(<a href="#readme-top">volver arriba</a>)</p>
 
